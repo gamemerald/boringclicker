@@ -301,13 +301,13 @@ function render() {
     els.counter.textContent = "$" + String(Math.floor(state.count));
   }
   if (els.worth) {
-    els.worth.textContent = `Click Worth: ${formatWorth(state.clickWorth)}x`;
+    els.worth.textContent = `Click Bonus: ${formatWorth(state.clickWorth)}x`;
   }
   if (els.autoCounter) {
-    els.autoCounter.textContent = `Auto Counter: ${state.autoCount}`;
+    els.autoCounter.textContent = `Auto Clickers: ${state.autoCount}`;
   }
   if (els.perSecond) {
-    els.perSecond.textContent = `Per Second: ${formatWorth(perSecond)}`;
+    els.perSecond.textContent = `$/Per Second: ${formatWorth(perSecond)}`;
   }
 
   if (els.upgrade) {
