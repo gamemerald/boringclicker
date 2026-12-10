@@ -1,58 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clicker Game</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <script src="script.js" defer></script>
-</head>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Clicker Game</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
     <body>
-        
         <h3 class="title">Boring Clicker</h3>
-        
-         <!-- Main Clicker Box -->
-         <div class="box">
-             <button id="clicker">Clicker</button>
-             <p id="counter">Count: 0</p>
-             <p id="worth">Worth: 1</p>
-             <p id="auto-count">Auto Counter: 0</p>
-             <br>
-             <p id="per-second">Per Second: 0</p>
-             <p id="golden-status" class="golden"></p>
-         </div>
 
+        <!-- Main Clicker Box -->
+        <div class="box">
+            <button id="clicker">Clicker</button>
+            <p id="counter">Count: 0</p>
+            <p id="worth">Worth: 1</p>
+            <p id="auto-count">Auto Counter: 0</p>
+            <br />
+            <p id="per-second">Per Second: 0</p>
+            <p id="golden-status" class="golden"></p>
+        </div>
 
-         <!-- Separate Upgrades Box -->
-         <div class="box upgrade-box">
+        <!-- Separate Upgrades Box -->
+        <div class="box upgrade-box">
             <h3>Upgrades</h3>
-            <button id="upgrade">Upgrade (50)</button>
+            <div class="clicker-row">
+                <button id="upgrade">Upgrade (50)</button>
+                <button type="button" id="clicker-upgrade-help" class="help-btn" aria-label="How Clicker works">
+                    ?
+                </button>
+            </div>
             <span id="upgrade-lvl">Lv. 0</span>
-             
-            <button id="auto">Upgrade (100)</button>
+
+            <div class="clicker-row">
+                <button id="auto">Upgrade (100)</button>
+                <button type="button" id="clicker-auto-help" class="help-btn" aria-label="How Clicker works">?</button>
+            </div>
             <span id="auto-lvl">Lv. 0</span>
-             
-            <button id="golden-clicker">Upgrade (1200)</button>
+
+            <div class="clicker-row">
+                <button id="golden-clicker">Upgrade (1200)</button>
+                <button type="button" id="clicker-golden-help" class="help-btn" aria-label="How Clicker works">
+                    ?
+                </button>
+            </div>
             <span id="golden-lvl">Lv. 0</span>
-             
-            <button id="upgrade_two">Upgrade Level Two (16000)</button>
+
+            <div class="clicker-row">
+                <button id="upgrade_two">Upgrade Level Two (16000)</button>
+                <button type="button" id="clicker-upgrade2-help" class="help-btn" aria-label="How Clicker works">
+                    ?
+                </button>
+            </div>
             <span id="upgrade_two-lvl">Lv. 0</span>
-         </div>
+        </div>
 
         <div class="box upgrade-box">
             <h3>Stats</h3>
             <p id="stat-clicks">Clicks: 0</p>
             <p id="stat-money">Money: $0</p>
         </div>
-        
+
         <div class="box upgrade-box">
             <h3>Dev</h3>
             <button id="zero">Auto Zero</button>
             <button id="unlock-upgrades">Unlock All Upgrades</button>
-            <br>
+            <br />
             <label for="set-money-input">Set Money:</label>
-            <input type="number" id="set-money-input" min="0" step="1" placeholder="Enter amount">
+            <input type="number" id="set-money-input" min="0" step="1" placeholder="Enter amount" />
             <button id="set-money-btn">Apply</button>
         </div>
 
