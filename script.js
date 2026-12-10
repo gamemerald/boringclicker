@@ -60,6 +60,10 @@ const els = {
   // Stats
   statClicks: document.getElementById("stat-clicks"),
   statMoney: document.getElementById("stat-money"),
+    
+  //Help Btns
+  goldenhelp: document.getElementById("clicker-golden-help"),
+  upgrade2help: document.getElementById("clicker-upgrade2-help")
 };
 
 function getDefaultState() {
@@ -332,6 +336,8 @@ function render() {
 
   if (els.golden) {
     els.golden.hidden = !goldenUnlocked;
+    els.goldenhelp.hidden = !goldenUnlocked;
+      
     if (goldenMaxed) {
       els.golden.textContent = "Golden Clicker (MAX)";
       els.golden.disabled = true;
@@ -343,6 +349,8 @@ function render() {
 
   if (els.upgrade2) {
     els.upgrade2.hidden = !upgrade2Unlocked;
+    els.upgrade2help.hidden = !upgrade2Unlocked; 
+    
     if (upgrade2Maxed) {
       els.upgrade2.textContent = "Upgrade Level Two (MAX)";
       els.upgrade2.disabled = true;
