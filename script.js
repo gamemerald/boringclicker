@@ -315,7 +315,7 @@ function render() {
       els.upgrade.textContent = "Upgrade (MAX)";
       els.upgrade.disabled = true;
     } else {
-      els.upgrade.textContent = `Upgrade (${upgradeCost})`;
+      els.upgrade.textContent = `Click Bonus (${upgradeCost})`;
       els.upgrade.disabled = state.count < upgradeCost;
     }
   }
