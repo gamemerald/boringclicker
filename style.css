@@ -1,0 +1,66 @@
+@import url("https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap");
+
+html,body{
+    font-family: "Bitcount Grid Double", monospace;
+    font-weight: 400;
+}
+
+*, *::before, *::after {
+  font-family: inherit;
+}
+
+body {
+    display: flex;
+    flex-wrap: wrap;
+    
+    gap: 20px; /* Space between the two boxes */
+    padding: 20px;
+    background-color: #f4f4f9;
+}
+
+[hidden] { 
+    display: none !important; 
+}
+
+/* Chrome, Edge, Safari, Opera */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.box {
+    background-color: white;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.upgrade-box {
+    display: flex;
+    flex-direction: column; /* Stacks the upgrade buttons vertically */
+    gap: 10px;
+}
+
+.title {
+    width: 100%; /* Forces the title to span the full width of the top row */
+    text-align: center;
+    margin-top: 0;
+}
+
+.golden {
+    color: gold;
+}
+
+button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
