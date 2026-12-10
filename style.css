@@ -6,6 +6,7 @@ html,body{
 }
 
 *, *::before, *::after {
+  box-sizing: border-box;
   font-family: inherit;
 }
 
@@ -53,15 +54,20 @@ button {
     transition: background-color 0.15s ease, transform 0.08s ease;
 }
 
-CSS
-
 .clicker-row {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 8px;
-    
-    flex: 1;
-    width: auto;
+    width: 100%;
+}
+
+.clicker-row > button:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 13px;
+    line-height: 1.2;
 }
 
 .help-btn {
