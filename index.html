@@ -74,7 +74,7 @@
             <button id="set-money-btn">Apply</button>
         </div>
 
-        <button id="open-settings-btn" type="button" aria-label="Settings" title="Settings">
+        <button id="open-settings-btn" type="button" aria-label="Settings" title="Settings" class="side-menu settingsbtn">
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -92,7 +92,7 @@
             </svg>
         </button>
 
-        <button id="open-achievements-btn" type="button" aria-label="Settings" title="Settings">
+        <button id="open-achievements-btn" type="button" aria-label="Achievements" title="Achievements" class="side-menu achievementsbtn">
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -109,6 +109,13 @@
                 <line x1="16" y1="13" x2="8" y2="13" />
                 <line x1="16" y1="17" x2="8" y2="17" />
                 <line x1="10" y1="9" x2="8" y2="9" />
+            </svg>
+        </button>
+        
+        <button id="open-help-btn" type="button" aria-label="Help" title="Help" class="side-menu helpbtn" onclick="window.location.href='https://gamemerald.github.io/boringclicker/how-to-play/';">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 8a3.5 3.5 0 0 1 3.5 -3h1a3.5 3.5 0 0 1 3.5 3a3 3 0 0 1 -2 3a3 4 0 0 0 -2 4" />
+              <path d="M12 19l0 .01" />
             </svg>
         </button>
 
@@ -138,8 +145,6 @@
             </form>
         </dialog>
 
-        
-        <div><a href="http://localhost:52165/how-to-play/index.html?phcodeLivePreview=true">How to Play?</a></div>
         <div class="version-tag">v1.0</div>
     </body>
 </html>
