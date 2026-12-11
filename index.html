@@ -4,11 +4,11 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Clicker Game</title>
-        <link rel="stylesheet" href="./style/style.css" />
+        <link rel="stylesheet" href="style.css" />
         <link rel="icon" type="image/x-icon" href="favicon.ico" />
-        <script type="module" src="./scripts/main.js" defer></script>
-        <script type="module" src="./scripts/popups.js" defer></script>
-        <script type="module" src="./scripts/achievements.js" defer></script>
+        <script type="module" src="main.js" defer></script>
+        <script type="module" src="popups.js" defer></script>
+        <script type="module" src="achievements.js" defer></script>
     </head>
     <body>
         <h3 class="title">Boring Clicker</h3>
@@ -56,6 +56,14 @@
                 </button>
             </div>
             <span id="upgrade_two-lvl">Lv. 0</span>
+            
+            <div class="clicker-row">
+                <button id="autotwice">Faster Autoclicker (500000)</button>
+                <button type="button" id="clicker-fasterauto-help" class="help-btn" aria-label="How Clicker works">
+                    ?
+                </button>
+            </div>
+            <span id="autotwice-lvl">Lv. 0</span>
         </div>
 
         <div class="box upgrade-box">
