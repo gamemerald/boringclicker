@@ -4,9 +4,11 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Clicker Game</title>
-        <link rel="stylesheet" href="style.css" />
-        <link rel="icon" type="image/x-icon" href="favicon.ico">
-        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="/style/style.css" />
+        <link rel="icon" type="image/x-icon" href="favicon.ico" />
+        <script type="module" src="/scripts/main.js" defer></script>
+        <script type="module" src="/scripts/popups.js" defer></script>
+        <script type="module" src="/scripts/achievements.js" defer></script>
     </head>
     <body>
         <h3 class="title">Boring Clicker</h3>
@@ -72,6 +74,72 @@
             <button id="set-money-btn">Apply</button>
         </div>
 
+        <button id="open-settings-btn" type="button" aria-label="Settings" title="Settings">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                    d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                <circle cx="12" cy="12" r="3" />
+            </svg>
+        </button>
+
+        <button id="open-achievements-btn" type="button" aria-label="Settings" title="Settings">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <line x1="10" y1="9" x2="8" y2="9" />
+            </svg>
+        </button>
+
+        <dialog id="settings-modal">
+            <form id="settings-form" method="dialog">
+                <h2>Settings</h2>
+
+                <label>
+                    Background Color
+                    <input id="bg-color-input" type="color" value="#1e293b" />
+                </label>
+
+                <label>
+                    <input id="bg-image-toggle" type="checkbox" checked />
+                    Background Image
+                </label>
+
+                <label>
+                    <input id="sound-toggle" type="checkbox" checked />
+                    Enable Sound Effects
+                </label>
+
+                <div class="modal-actions">
+                    <button id="close-settings-btn" type="button">Cancel</button>
+                    <button type="submit">Save</button>
+                </div>
+            </form>
+        </dialog>
+
+        
+        <div><a href="http://localhost:52165/how-to-play/index.html?phcodeLivePreview=true">How to Play?</a></div>
         <div class="version-tag">v1.0</div>
     </body>
 </html>
