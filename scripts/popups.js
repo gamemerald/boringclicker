@@ -53,6 +53,7 @@ export const HELP_CONTENT = {
       <p>Brag to your friends</p>
       <ul>
         <li style="color: green;"><strong>Best for:</strong> Becoming rich rich</li>
+        <li><strong>Unlocked:</strong> Golden Cursor (Can be turned off in settings).</li>
       </ul>
     `,
   },
@@ -79,7 +80,7 @@ function createHelpModal() {
     <div class="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
       <div class="help-modal-header">
         <h4 id="help-modal-title"></h4>
-        <button type="button" id="help-modal-close" class="help-close-btn" aria-label="Close help popup">&times;</button>
+        <button type="button" id="help-modal-close" class="help-close-btn" aria-label="Close help popup">×</button>
       </div>
       <p id="help-modal-summary" class="help-modal-summary"></p>
       <div id="help-modal-body" class="help-modal-body"></div>
@@ -158,6 +159,7 @@ function getDefaultSettings() {
     imageEnabled: true,
     hasShownMillionaire: false,
     hasShownHundredThousand: false,
+    goldenCursorEnabled: true,
   };
 }
 
@@ -183,6 +185,10 @@ function loadSettings() {
         typeof parsed.hasShownHundredThousand === "boolean"
           ? parsed.hasShownHundredThousand
           : defaults.hasShownHundredThousand,
+      goldenCursorEnabled:
+        typeof parsed.goldenCursorEnabled === "boolean"
+          ? parsed.goldenCursorEnabled
+          : defaults.goldenCursorEnabled,
     };
   } catch (err) {
     console.warn("Failed to load settings from localStorage:", err);
@@ -208,35 +214,54 @@ function applyBackgroundImage() {
   document.body.style.backgroundImage = `url("${MILLIONAIRE_IMAGE_URL}")`;
 }
 
+function applyGoldenCursor(isRich = settings.hasShownHundredThousand) {
+  const shouldUseGoldCursor = Boolean(settings.goldenCursorEnabled) && Boolean(isRich);
+
+  if (shouldUseGoldCursor) {
+    document.body.classList.add("gold-cursor");
+  } else {
+    document.body.classList.remove("gold-cursor");
+    document.body.style.cursor = "";
+  }
+}
+
 export function applySettings() {
   const bgColorInput = document.getElementById("bg-color-input");
   const soundToggle = document.getElementById("sound-toggle");
   const bgImgToggle = document.getElementById("bg-image-toggle");
+  const cursorToggle = document.getElementById("cursor-toggle");
 
   document.body.style.backgroundColor = settings.bgColor;
   applyBackgroundImage();
+  applyGoldenCursor();
 
   if (bgColorInput) bgColorInput.value = settings.bgColor;
   if (soundToggle) soundToggle.checked = settings.soundEnabled;
   if (bgImgToggle) bgImgToggle.checked = settings.imageEnabled;
+  if (cursorToggle) cursorToggle.checked = settings.goldenCursorEnabled;
 
   saveSettings();
 }
 
 export function applyDefaultSettings() {
   Object.assign(settings, getDefaultSettings());
-  document.body.style.backgroundColor = settings.bgColor;
-  document.body.style.backgroundImage = "";
-  saveSettings();
+  applySettings();
 }
 
 export function checkHundredThousandMilestone(lifetimeMoney, threshold = 100000) {
-  if (lifetimeMoney >= threshold && !settings.hasShownHundredThousand) {
-    settings.hasShownHundredThousand = true;
-    if (!settings.hasShownMillionaire) {
-      showPopup("rolling-in-the-deep-popup");
+  if (lifetimeMoney >= threshold) {
+    
+    if(!settings.hasShownHundredThousand){
+      settings.hasShownHundredThousand = true;
+      if (!settings.hasShownMillionaire) {
+        showPopup("rolling-in-the-deep-popup");
+      }
     }
+    
+    applyGoldenCursor(true);
     saveSettings();
+  }else{
+    applyGoldenCursor(false);
   }
 }
 
@@ -246,11 +271,14 @@ export function checkMillionaireMilestone(lifetimeMoney, threshold = 1000000) {
       settings.hasShownMillionaire = true;
       showPopup("millionaire-popup");
     }
+
     applyBackgroundImage();
+    applyGoldenCursor(true);
     saveSettings();
   } else {
     document.body.style.backgroundImage = "";
     document.body.style.backgroundColor = settings.bgColor;
+    applyGoldenCursor(false);
   }
 }
 
@@ -274,6 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bgColorInput = document.getElementById("bg-color-input");
   const soundToggle = document.getElementById("sound-toggle");
   const bgImgToggle = document.getElementById("bg-image-toggle");
+  const cursorToggle = document.getElementById("cursor-toggle");
 
   if (openBtn && modal) {
     openBtn.addEventListener("click", () => {
@@ -302,6 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (bgColorInput) settings.bgColor = bgColorInput.value;
       if (soundToggle) settings.soundEnabled = soundToggle.checked;
       if (bgImgToggle) settings.imageEnabled = bgImgToggle.checked;
+      if (cursorToggle) settings.goldenCursorEnabled = cursorToggle.checked;
       applySettings();
       modal.close();
     });
