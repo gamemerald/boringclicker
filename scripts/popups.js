@@ -1,4 +1,4 @@
-const MILLIONAIRE_IMAGE_URL = "./assets/img/millionaire.jpg";
+const MILLIONAIRE_IMAGE_URL = "../assets/img/millionaire.jpg";
 export const SETTINGS_STORAGE_KEY = "boring_clicker_settings_v1";
 
 export const HELP_CONTENT = {
