@@ -46,6 +46,16 @@ export const HELP_CONTENT = {
       </ul>
     `,
   },
+  "clicker-fasterauto-help": {
+    title: "Faster Autoclicker",
+    summary: "Speeds up rate of autoclicking",
+    html: `
+      <p>Max out your autoclicker's usefulness</p>
+      <ul>
+        <li><strong>Cost:</strong> <code>50,000</code>.</li>
+      </ul>
+    `,
+  },
   "rolling-in-the-deep-popup": {
     title: "Rolling in the deep",
     summary: "Make your first one hundred thousand!",
