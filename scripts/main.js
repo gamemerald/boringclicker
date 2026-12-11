@@ -27,7 +27,7 @@ const CONFIG = {
 
   goldenBaseCost: 1200,
   goldenCostMultiplier: 1.3,
-  goldenMaxLevel: 15,
+  goldenMaxLevel: 10,
   goldenMultiplier: 2,
   goldenChancePerLevel: 0.05, // 5% per level (75% max at Lv. 15)
   goldenUnlockAutoLevel: 5,
@@ -37,8 +37,14 @@ const CONFIG = {
   levelTwoMaxBonus: {
     upgrade: 20, // 20 -> 40
     auto: 20,    // 20 -> 40
-    golden: 10,  // 15 -> 25
+    golden: 10,  // 10 -> 20
+    autofast: 2, // 4 -> 6
   },
+
+  autoFastBaseCost: 50000,
+  autoFastCostMultiplier: 1.17,
+  autoFastMaxLevel: 4,
+  autoFastSpeedBonusPerLevel: 0.25, // +25% auto speed per level
 
   autoTickMs: 1000,
   backgroundTickMs: 1500,
@@ -52,6 +58,7 @@ const els = {
   auto: document.getElementById("auto"),
   golden: document.getElementById("golden-clicker"),
   upgrade2: document.getElementById("upgrade_two"),
+  autofast: document.getElementById("autotwice"),
 
   // Dev
   zero: document.getElementById("zero"),
@@ -64,6 +71,7 @@ const els = {
   upgradeLvl: document.getElementById("upgrade-lvl"),
   goldenLvl: document.getElementById("golden-lvl"),
   upgrade2Lvl: document.getElementById("upgrade_two-lvl"),
+  autoFastLvl: document.getElementById("autotwice-lvl"),
 
   // Clicker area text
   counter: document.getElementById("counter"),
@@ -89,6 +97,7 @@ function getDefaultState() {
     autoCount: CONFIG.initialAutoCount,
     goldenCount: 0,
     upgrade2Count: 0,
+    autofastCount: 0,
     lastClickWasGolden: false,
     devUnlockAll: false,
     lifetimeClicks: 0,
@@ -144,6 +153,14 @@ function loadState() {
         CONFIG.goldenMaxLevel + (hasBonus ? CONFIG.levelTwoMaxBonus.golden : 0)
       )
     );
+    const autofastCount = Math.floor(
+      safeNumber(
+        parsed.autofastCount ?? parsed.autoFastCount,
+        0,
+        0,
+        CONFIG.autoFastMaxLevel + (hasBonus ? CONFIG.levelTwoMaxBonus.autofast : 0)
+      )
+    );
 
     const expectedClickWorth = addDecimal(
       CONFIG.initialClickWorth,
@@ -157,6 +174,7 @@ function loadState() {
       autoCount,
       goldenCount,
       upgrade2Count,
+      autofastCount,
       lastClickWasGolden: Boolean(parsed.lastClickWasGolden),
       devUnlockAll: Boolean(parsed.devUnlockAll),
       lifetimeClicks: Math.floor(
@@ -204,6 +222,10 @@ function getEffectiveGoldenMaxLevel() {
   return CONFIG.goldenMaxLevel + (hasLevelTwoBonus() ? CONFIG.levelTwoMaxBonus.golden : 0);
 }
 
+function getEffectiveAutoFastMaxLevel() {
+  return CONFIG.autoFastMaxLevel + (hasLevelTwoBonus() ? CONFIG.levelTwoMaxBonus.autofast : 0);
+}
+
 function isUpgradeMaxed() {
   return state.upgradeCount >= getEffectiveUpgradeMaxLevel();
 }
@@ -218,6 +240,10 @@ function isGoldenMaxed() {
 
 function isUpgrade2Maxed() {
   return (state.upgrade2Count ?? 0) >= CONFIG.upgrade2MaxLevel;
+}
+
+function isAutoFastMaxed() {
+  return (state.autofastCount ?? 0) >= getEffectiveAutoFastMaxLevel();
 }
 
 function isUpgrade2Unlocked() {
@@ -259,10 +285,23 @@ function getUpgrade2Cost() {
   return CONFIG.upgrade2Cost;
 }
 
+function getAutoFastCost() {
+  if (isAutoFastMaxed()) return null;
+  return getExponentialCost(
+    CONFIG.autoFastBaseCost,
+    CONFIG.autoFastCostMultiplier,
+    state.autofastCount ?? 0
+  );
+}
+
+function getAutoFastMultiplier() {
+  return 1 + (state.autofastCount ?? 0) * CONFIG.autoFastSpeedBonusPerLevel;
+}
+
 function getBasePerSecond() {
   if (state.autoCount <= 0) return 0;
   const ticksPerSecond = 1000 / CONFIG.autoTickMs;
-  return state.clickWorth * state.autoCount * ticksPerSecond;
+  return state.clickWorth * state.autoCount * ticksPerSecond * getAutoFastMultiplier();
 }
 
 function getPerSecond() {
@@ -282,12 +321,14 @@ function render() {
   const autoMaxed = isAutoMaxed();
   const goldenMaxed = isGoldenMaxed();
   const upgrade2Maxed = isUpgrade2Maxed();
+  const autofastMaxed = isAutoFastMaxed();
   const goldenUnlocked = isGoldenUnlocked();
   const upgrade2Unlocked = isUpgrade2Unlocked();
   const upgradeCost = getUpgradeCost();
   const autoCost = getAutoCost();
   const goldenCost = getGoldenCost();
   const upgrade2Cost = getUpgrade2Cost();
+  const autoFastCost = getAutoFastCost();
   const perSecond = getPerSecond();
 
   if (els.counter) {
@@ -349,6 +390,16 @@ function render() {
     }
   }
 
+  if (els.autofast) {
+    if (autofastMaxed) {
+      els.autofast.textContent = "Faster Autoclicker (MAX)";
+      els.autofast.disabled = true;
+    } else {
+      els.autofast.textContent = `Faster Auto Clicker (${autoFastCost})`;
+      els.autofast.disabled = state.count < autoFastCost;
+    }
+  }
+
   if (els.upgradeLvl) {
     els.upgradeLvl.textContent = upgradeMaxed ? `Lv. ${state.upgradeCount} (MAX)` : `Lv. ${state.upgradeCount}`;
   }
@@ -368,6 +419,10 @@ function render() {
   if (els.upgrade2Lvl) {
     els.upgrade2Lvl.hidden = !upgrade2Unlocked;
     els.upgrade2Lvl.textContent = upgrade2Maxed ? `Lv. ${state.upgrade2Count} (MAX)` : `Lv. ${state.upgrade2Count}`;
+  }
+  
+  if(els.autoFastLvl){
+    els.autoFastLvl.textContent = autofastMaxed ? `Lv. ${state.autofastCount} (MAX)` : `Lv. ${state.autofastCount}`;
   }
 
   if (els.goldenStatus) {
@@ -451,6 +506,15 @@ els.upgrade2?.addEventListener("click", () => {
   if (state.count < cost) return;
   state.count -= cost;
   state.upgrade2Count = (state.upgrade2Count ?? 0) + 1;
+  render();
+});
+
+els.autofast?.addEventListener("click", () => {
+  if (isAutoFastMaxed()) return;
+  const cost = getAutoFastCost();
+  if (cost == null || state.count < cost) return;
+  state.count -= cost;
+  state.autofastCount = (state.autofastCount ?? 0) + 1;
   render();
 });
 
